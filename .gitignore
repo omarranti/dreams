@@ -1,0 +1,40 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Claude Code local settings (per-machine, not shared)
+.claude/settings.local.json
+.claude/worktrees/
+
+# Xcode
+build/
+DerivedData/
+*.xcuserdata/
+*.xcuserstate
+xcuserdata/
+*.moved-aside
+
+# Swift Package Manager
+.build/
+Package.resolved
+.swiftpm/
+
+# CocoaPods
+Pods/
+
+# Carthage
+Carthage/Build/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# Node (in case the project ever adds JS tooling)
+node_modules/
+
+# Environment
+.env
+.env.local
+.env.*.local

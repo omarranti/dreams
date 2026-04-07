@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>dream — see it to free it</title>
+<meta name="description" content="a personal dream journaling and interpretation app powered by a conversational companion. for ios." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Brand Primary — DesignTokens.swift */
+    --midnight: #0A0E1A;
+    --ink: #050F1A;
+    --twilight: #1B2240;
+    --gold: #C8A96E;
+    --moonlight: #E8E0D0;
+    --cloud: #F0EFE2;
+    --stardust: #A8A090;
+    --nebula: #6B5B95;
+
+    /* Background Tokens */
+    --bg-default: #0A0E1A;
+    --bg-elevated: #1B2240;
+    --bg-input: #F0EFE2;
+    --bg-light: #F8F7F0;
+
+    /* Text Tokens */
+    --text-primary: #F0EFE2;
+    --text-secondary: #A8A090;
+    --text-tertiary: #6B6860;
+    --text-disabled: #4A4640;
+
+    /* Feedback */
+    --feedback-info: #1E54B7;
+    --feedback-error: #D44333;
+    --feedback-success: #3AA76D;
+    --feedback-warning: #ED8E33;
+
+    /* Stroke */
+    --stroke-default: rgba(52, 62, 27, 0.15);
+    --stroke-active: #C8A96E;
+
+    /* Dream Theme Colors */
+    --theme-water: #4A7FB5;
+    --theme-nature: #5B8C5A;
+    --theme-fire: #C8956E;
+    --theme-surreal: #6B5B95;
+    --theme-neutral: #8A8880;
+
+    /* Spacing — 4px base grid */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-xxl: 48px;
+
+    /* Corner Radii */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 4px rgba(10, 14, 26, 0.08);
+    --shadow-md: 0 4px 8px rgba(10, 14, 26, 0.12);
+    --shadow-lg: 0 8px 16px rgba(10, 14, 26, 0.16);
+    --shadow-glow: 0 4px 6px rgba(200, 169, 110, 0.3);
+
+    /* Gradients */
+    --gradient-midnight-twilight: linear-gradient(180deg, #0A0E1A 0%, #1B2240 100%);
+    --gradient-warm-paywall: linear-gradient(180deg, #F0EFE2 0%, #E8D5B0 100%);
+    --gradient-gold-shimmer: linear-gradient(90deg, rgba(200, 169, 110, 0.1) 0%, rgba(200, 169, 110, 0.05) 50%, rgba(200, 169, 110, 0.1) 100%);
+
+    /* Typography */
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--midnight);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Nav */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(10, 14, 26, 0.7);
+    border-bottom: 1px solid rgba(200, 169, 110, 0.08);
+  }
+  nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--serif);
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    color: var(--cloud);
+    text-decoration: none;
+  }
+  .logo svg { width: 24px; height: 24px; }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+  .nav-links a {
+    color: var(--stardust);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--cloud); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    background: var(--gold);
+    color: var(--midnight);
+    border-radius: var(--radius-full);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-glow);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--cloud);
+    border: 1px solid rgba(240, 239, 226, 0.2);
+  }
+  .btn-ghost:hover { background: rgba(240, 239, 226, 0.05); box-shadow: none; }
+  @media (max-width: 720px) {
+    .nav-links a:not(.btn) { display: none; }
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    padding: 96px 0 80px;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    left: 50%;
+    width: 800px;
+    height: 800px;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(107, 91, 149, 0.18) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    right: -100px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(200, 169, 110, 0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 64px;
+    align-items: center;
+  }
+  @media (max-width: 880px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 6px 14px;
+    border: 1px solid rgba(200, 169, 110, 0.3);
+    border-radius: var(--radius-full);
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--cloud);
+    margin-bottom: 24px;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 300;
+  }
+  .lede {
+    font-size: 18px;
+    color: var(--stardust);
+    max-width: 520px;
+    margin-bottom: 36px;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .meta {
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--stardust);
+  }
+
+  /* Phone mock */
+  .phone {
+    position: relative;
+    width: 280px;
+    height: 580px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #1B2240 0%, #0A0E1A 100%);
+    border-radius: 44px;
+    border: 1px solid rgba(200, 169, 110, 0.15);
+    box-shadow:
+      0 40px 80px rgba(0,0,0,0.5),
+      0 0 0 8px #0A0E1A,
+      0 0 0 9px rgba(200, 169, 110, 0.15);
+    padding: 28px 22px;
+    overflow: hidden;
+  }
+  .phone-notch {
+    position: absolute;
+    top: 12px; left: 50%;
+    transform: translateX(-50%);
+    width: 100px; height: 24px;
+    background: #000;
+    border-radius: 14px;
+  }
+  .phone-content {
+    margin-top: 32px;
+    text-align: center;
+  }
+  .phone-greeting {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--stardust);
+    margin-bottom: 4px;
+  }
+  .phone-name {
+    font-family: var(--serif);
+    font-size: 21px;
+    line-height: 1.25;
+    color: var(--cloud);
+    margin-bottom: var(--space-lg);
+  }
+  /* Dream ring */
+  .ring-wrap {
+    position: relative;
+    width: 180px; height: 180px;
+    margin: 0 auto 24px;
+  }
+  .ring-wrap svg { transform: rotate(-90deg); }
+  .ring-wrap .ring-bg { stroke: rgba(200, 169, 110, 0.1); }
+  .ring-wrap .ring-fill { stroke: var(--gold); stroke-linecap: round; }
+  .ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .ring-num {
+    font-family: var(--serif);
+    font-size: 42px;
+    color: var(--cloud);
+    line-height: 1;
+  }
+  .ring-label {
+    font-size: 10px;
+    color: var(--stardust);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-top: 6px;
+  }
+  .quote-card {
+    background: rgba(200, 169, 110, 0.06);
+    border: 1px solid rgba(200, 169, 110, 0.12);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 12px;
+    color: var(--moonlight);
+    line-height: 1.5;
+  }
+
+  /* Section base */
+  section { padding: 96px 0; }
+  .section-head {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 64px;
+  }
+  /* h2 — DesignTokens.swift: 32pt serif regular, tracking -0.2, line-height 1.15 */
+  h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(32px, 4vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.00625em;
+    color: var(--cloud);
+    margin-bottom: var(--space-md);
+  }
+  .section-head p {
+    color: var(--stardust);
+    font-size: 17px;
+  }
+
+  /* Features grid */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 880px) {
+    .features { grid-template-columns: 1fr; }
+  }
+  .feature {
+    background: linear-gradient(180deg, rgba(27, 34, 64, 0.6) 0%, rgba(27, 34, 64, 0.2) 100%);
+    border: 1px solid rgba(200, 169, 110, 0.1);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl) var(--space-lg);
+    transition: border-color .3s, transform .3s;
+  }
+  .feature:hover {
+    border-color: rgba(200, 169, 110, 0.3);
+    transform: translateY(-2px);
+  }
+  .feature-icon {
+    width: 48px; height: 48px;
+    border-radius: var(--radius-md);
+    background: rgba(200, 169, 110, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    color: var(--gold);
+  }
+  /* h3 — DesignTokens.swift: 24pt serif regular, tracking -0.2, line-height 1.20 */
+  .feature h3 {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.00833em;
+    color: var(--cloud);
+    margin-bottom: var(--space-sm);
+  }
+  .feature p {
+    font-size: 14px;
+    color: var(--stardust);
+    line-height: 1.6;
+  }
+
+  /* How it works */
+  .how {
+    background: var(--gradient-midnight-twilight);
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    counter-reset: step;
+  }
+  @media (max-width: 880px) {
+    .steps { grid-template-columns: 1fr; }
+  }
+  .step {
+    counter-increment: step;
+    text-align: center;
+    padding: 8px;
+  }
+  .step::before {
+    content: counter(step, decimal-leading-zero);
+    display: block;
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    margin-bottom: 16px;
+  }
+  .step h3 {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.00833em;
+    color: var(--cloud);
+    margin-bottom: var(--space-sm);
+  }
+  .step p {
+    color: var(--stardust);
+    font-size: 15px;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  /* Companion */
+  .companion-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  @media (max-width: 880px) {
+    .companion-grid { grid-template-columns: 1fr; }
+  }
+  .tier-list { list-style: none; margin-top: 32px; }
+  .tier-list li {
+    padding: 20px 0;
+    border-top: 1px solid rgba(200, 169, 110, 0.12);
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .tier-num {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(200, 169, 110, 0.1);
+    border: 1px solid rgba(200, 169, 110, 0.3);
+    color: var(--gold);
+    font-family: var(--serif);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* h5 — DesignTokens.swift: 18pt serif regular, line-height 1.30 */
+  .tier-list strong {
+    color: var(--cloud);
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.3;
+    display: block;
+    margin-bottom: var(--space-xs);
+  }
+  .tier-list p {
+    color: var(--stardust);
+    font-size: 14px;
+  }
+
+  /* Chat mock */
+  .chat-mock {
+    background: var(--bg-elevated);
+    border: 1px solid rgba(200, 169, 110, 0.15);
+    border-radius: var(--radius-xl);
+    padding: var(--space-lg);
+    box-shadow: var(--shadow-lg);
+  }
+  .chat-header {
+    text-align: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(200, 169, 110, 0.1);
+    margin-bottom: 20px;
+  }
+  .chat-header .name {
+    font-family: var(--serif);
+    color: var(--cloud);
+    font-size: 16px;
+  }
+  .chat-header .status {
+    font-size: 11px;
+    color: var(--gold);
+    margin-top: 2px;
+  }
+  .bubble {
+    max-width: 78%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 14px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .bubble.them {
+    background: rgba(240, 239, 226, 0.06);
+    color: var(--moonlight);
+    border-bottom-left-radius: 6px;
+  }
+  .bubble.you {
+    background: var(--gold);
+    color: var(--midnight);
+    margin-left: auto;
+    border-bottom-right-radius: 6px;
+  }
+  .action-card {
+    background: rgba(200, 169, 110, 0.08);
+    border: 1px solid rgba(200, 169, 110, 0.2);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    margin-top: var(--space-md);
+    font-size: 13px;
+    color: var(--moonlight);
+  }
+  .action-card .label {
+    font-size: 10px;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 6px;
+  }
+
+  /* Pricing */
+  .pricing {
+    background: linear-gradient(180deg, var(--twilight) 0%, var(--midnight) 100%);
+  }
+  .tiers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 1000px) {
+    .tiers { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .tiers { grid-template-columns: 1fr; }
+  }
+  .tier {
+    background: rgba(27, 34, 64, 0.5);
+    border: 1px solid rgba(200, 169, 110, 0.1);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl) var(--space-lg);
+    position: relative;
+  }
+  .tier.featured {
+    border-color: var(--gold);
+    background: linear-gradient(180deg, rgba(200, 169, 110, 0.08) 0%, rgba(27, 34, 64, 0.5) 100%);
+  }
+  .tier .badge {
+    position: absolute;
+    top: -10px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--midnight);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+  }
+  /* h4 — DesignTokens.swift: 21pt serif regular, line-height 1.25 */
+  .tier h3 {
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--cloud);
+    margin-bottom: var(--space-sm);
+  }
+  .tier .price {
+    font-family: var(--serif);
+    font-size: 32px;
+    color: var(--cloud);
+    margin-bottom: 4px;
+  }
+  .tier .price small {
+    font-size: 13px;
+    color: var(--stardust);
+    font-family: var(--sans);
+  }
+  .tier .desc {
+    font-size: 13px;
+    color: var(--stardust);
+    margin-bottom: 20px;
+    min-height: 40px;
+  }
+  .tier ul {
+    list-style: none;
+    border-top: 1px solid rgba(200, 169, 110, 0.1);
+    padding-top: 16px;
+  }
+  .tier li {
+    font-size: 13px;
+    color: var(--moonlight);
+    padding: 6px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .tier li::before {
+    content: '·';
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  /* Visually hidden — for a11y form labels */
+  .visually-hidden {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0);
+    white-space: nowrap; border: 0;
+  }
+
+  /* FAQ */
+  #faq { padding: var(--space-xxl) 0 var(--space-xxl); }
+  .faq-list {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+  .faq-item {
+    background: rgba(27, 34, 64, 0.4);
+    border: 1px solid rgba(200, 169, 110, 0.1);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md) var(--space-lg);
+    transition: border-color .2s, background .2s;
+  }
+  .faq-item[open] {
+    border-color: rgba(200, 169, 110, 0.25);
+    background: rgba(27, 34, 64, 0.6);
+  }
+  .faq-item summary {
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.3;
+    color: var(--cloud);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-sm) 0;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: '+';
+    color: var(--gold);
+    font-family: var(--sans);
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 1;
+    transition: transform .2s;
+  }
+  .faq-item[open] summary::after {
+    content: '−';
+    transform: rotate(0deg);
+  }
+  .faq-item p {
+    color: var(--stardust);
+    font-size: 15px;
+    line-height: 1.65;
+    padding: var(--space-sm) 0 var(--space-xs);
+    max-width: 60ch;
+  }
+
+  /* Waitlist */
+  .waitlist-section {
+    text-align: center;
+    padding: 120px 0;
+    background: var(--gradient-midnight-twilight);
+  }
+  .waitlist-inner h2 { margin-bottom: var(--space-lg); }
+  .waitlist-inner > p {
+    color: var(--stardust);
+    font-size: 18px;
+    max-width: 480px;
+    margin: 0 auto var(--space-xl);
+  }
+  .waitlist-form {
+    display: flex;
+    gap: var(--space-sm);
+    max-width: 480px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .waitlist-form input[type="email"] {
+    flex: 1 1 240px;
+    min-width: 0;
+    padding: 14px var(--space-lg);
+    background: rgba(240, 239, 226, 0.06);
+    border: 1px solid rgba(200, 169, 110, 0.2);
+    border-radius: var(--radius-full);
+    color: var(--cloud);
+    font-family: var(--sans);
+    font-size: 15px;
+    transition: border-color .2s, background .2s;
+  }
+  .waitlist-form input[type="email"]::placeholder { color: var(--text-tertiary); }
+  .waitlist-form input[type="email"]:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(240, 239, 226, 0.1);
+  }
+  .waitlist-form .btn { flex: 0 0 auto; }
+  .waitlist-note {
+    color: var(--text-tertiary);
+    font-size: 12px;
+    margin-top: var(--space-md);
+  }
+  .waitlist-error {
+    max-width: 480px;
+    margin: var(--space-md) auto 0;
+    padding: var(--space-sm) var(--space-md);
+    background: rgba(212, 67, 51, 0.08);
+    border: 1px solid rgba(212, 67, 51, 0.3);
+    border-radius: var(--radius-md);
+    color: #E89186;
+    font-size: 13px;
+    text-align: center;
+  }
+  .waitlist-error a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  #waitlist-submit[aria-busy="true"] {
+    opacity: 0.7;
+    cursor: wait;
+  }
+  .waitlist-success {
+    max-width: 420px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .waitlist-success .success-mark {
+    width: 64px; height: 64px;
+    margin: 0 auto var(--space-md);
+    border-radius: var(--radius-full);
+    background: rgba(200, 169, 110, 0.12);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 28px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .waitlist-success .success-headline {
+    font-family: var(--serif);
+    font-size: 24px;
+    color: var(--cloud);
+    margin-bottom: var(--space-sm);
+  }
+  .waitlist-success .success-sub {
+    color: var(--stardust);
+    font-size: 15px;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid rgba(200, 169, 110, 0.1);
+    padding: 48px 0 32px;
+  }
+  .footer-grid {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+  }
+  .footer-grid p {
+    color: var(--stardust);
+    font-size: 13px;
+  }
+  .footer-links {
+    display: flex;
+    gap: 24px;
+  }
+  .footer-links a {
+    color: var(--stardust);
+    text-decoration: none;
+    font-size: 13px;
+  }
+  .footer-links a:hover { color: var(--cloud); }
+
+  /* ─── LAUNCH ELEMENTS ───────────────────────────────────────── */
+
+  /* Beta pill in nav */
+  .beta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: var(--space-sm);
+    padding: 4px 10px;
+    background: rgba(200, 169, 110, 0.08);
+    border: 1px solid rgba(200, 169, 110, 0.25);
+    border-radius: var(--radius-full);
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+  }
+  .beta-dot {
+    width: 6px; height: 6px;
+    border-radius: var(--radius-full);
+    background: var(--gold);
+    box-shadow: 0 0 6px rgba(200, 169, 110, 0.6);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  /* Hero waitlist counter */
+  .waitlist-counter {
+    margin-top: var(--space-lg);
+    font-size: 13px;
+    color: var(--stardust);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+  .waitlist-counter strong {
+    color: var(--cloud);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .counter-dot {
+    width: 8px; height: 8px;
+    border-radius: var(--radius-full);
+    background: var(--feedback-success);
+    box-shadow: 0 0 8px rgba(58, 167, 109, 0.5);
+    animation: pulse 2s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  /* Founders' tier on pricing */
+  .tier-founders {
+    border-color: rgba(200, 169, 110, 0.35);
+    background: linear-gradient(180deg, rgba(200, 169, 110, 0.06) 0%, rgba(27, 34, 64, 0.5) 100%);
+  }
+  .badge-founders {
+    background: var(--cloud);
+    color: var(--midnight);
+  }
+  .price-old {
+    text-decoration: line-through;
+    color: var(--text-tertiary);
+    font-size: 18px;
+    margin-right: var(--space-xs);
+  }
+  .tier .price { font-variant-numeric: tabular-nums; }
+
+  /* Founders' wall section */
+  .founders-section {
+    background: var(--gradient-midnight-twilight);
+  }
+  .founders-wall {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--space-md);
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .founder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-md) var(--space-sm);
+    background: rgba(27, 34, 64, 0.4);
+    border: 1px solid rgba(200, 169, 110, 0.1);
+    border-radius: var(--radius-lg);
+    transition: border-color .2s, background .2s;
+  }
+  .founder:hover {
+    border-color: rgba(200, 169, 110, 0.3);
+    background: rgba(27, 34, 64, 0.7);
+  }
+  .founder-initial {
+    width: 40px; height: 40px;
+    border-radius: var(--radius-full);
+    background: rgba(200, 169, 110, 0.1);
+    border: 1px solid rgba(200, 169, 110, 0.25);
+    color: var(--gold);
+    font-family: var(--serif);
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .founder-name {
+    font-size: 11px;
+    color: var(--stardust);
+    text-transform: lowercase;
+  }
+  .founders-quote {
+    margin-top: var(--space-xxl);
+    text-align: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--moonlight);
+    max-width: 540px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .founders-attribution {
+    display: block;
+    margin-top: var(--space-md);
+    font-style: normal;
+    font-size: 12px;
+    color: var(--stardust);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-family: var(--sans);
+  }
+
+  /* Press strip */
+  .press-section {
+    text-align: center;
+    padding: var(--space-xxl) 0;
+    border-top: 1px solid rgba(200, 169, 110, 0.08);
+    border-bottom: 1px solid rgba(200, 169, 110, 0.08);
+  }
+  .press-eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    margin-bottom: var(--space-md);
+  }
+  .press-quote {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-style: italic;
+    color: var(--cloud);
+    max-width: 720px;
+    margin: 0 auto var(--space-xl);
+    line-height: 1.4;
+  }
+  .press-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-xl);
+    opacity: 0.45;
+    margin-bottom: var(--space-lg);
+  }
+  .press-logo {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--moonlight);
+    text-transform: lowercase;
+    letter-spacing: 0.02em;
+  }
+  .press-disclaimer {
+    font-size: 11px;
+    color: var(--text-tertiary);
+  }
+  .press-disclaimer a {
+    color: var(--stardust);
+    text-decoration: underline;
+    text-decoration-color: rgba(168, 160, 144, 0.3);
+    text-underline-offset: 3px;
+  }
+  .press-disclaimer a:hover { color: var(--gold); }
+
+  /* Mobile-first responsive overrides */
+  @media (max-width: 720px) {
+    section { padding: 64px 0; }
+    .hero { padding: 56px 0 48px; }
+    .section-head { margin-bottom: 40px; }
+    .cta-section, .waitlist-section { padding: 80px 0; }
+    #faq { padding: 64px 0; }
+    .features, .steps, .companion-grid { gap: var(--space-md); }
+    .feature, .tier { padding: var(--space-lg); }
+    .feature p, .step p, .tier-list p, .faq-item p {
+      font-size: 15px;
+    }
+    .lede { font-size: 16px; }
+    .waitlist-inner > p { font-size: 16px; }
+    .faq-item { padding: var(--space-sm) var(--space-md); }
+    .faq-item summary { font-size: 17px; }
+    .nav-links { gap: var(--space-md); }
+    .phone {
+      width: 260px;
+      height: 540px;
+    }
+    .waitlist-form {
+      flex-direction: column;
+    }
+    .waitlist-form .btn { width: 100%; justify-content: center; }
+    .footer-grid { justify-content: center; text-align: center; }
+
+    /* Launch element mobile fixes */
+    .beta-pill { display: none; }
+    .founders-wall { grid-template-columns: repeat(3, 1fr); gap: var(--space-sm); }
+    .founder { padding: var(--space-sm) var(--space-xs); }
+    .founder-initial { width: 36px; height: 36px; font-size: 16px; }
+    .press-quote { font-size: 18px; }
+    .press-logos { gap: var(--space-md); }
+    .press-logo { font-size: 14px; }
+    .waitlist-counter { font-size: 12px; }
+  }
+
+  @media (max-width: 380px) {
+    .wrap { padding: 0 var(--space-md); }
+    h1 { font-size: 38px; }
+    .feature, .tier { padding: var(--space-md); }
+  }
+
+  /* Reduced motion — respect user preference */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .feature:hover, .btn:hover { transform: none !important; }
+  }
+
+  /* Visible focus rings for keyboard navigation */
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+  .btn:focus-visible {
+    outline-offset: 4px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="#C8A96E"/>
+      </svg>
+      dream
+      <span class="beta-pill" aria-label="now in private beta">
+        <span class="beta-dot"></span>private beta
+      </span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">features</a>
+      <a href="#how">how it works</a>
+      <a href="#companion">companion</a>
+      <a href="#pricing">pricing</a>
+      <a href="#waitlist" class="btn">join waitlist</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">launching on ios · spring 2026</span>
+      <h1>see it<br>to <em>free it.</em></h1>
+      <p class="lede">a personal dream journal and conversational companion. capture what you remember. let your dreams talk back — gently.</p>
+      <div class="hero-cta">
+        <a href="#waitlist" class="btn">join the waitlist</a>
+        <a href="#how" class="btn btn-ghost">see how it works</a>
+      </div>
+      <p class="waitlist-counter">
+        <span class="counter-dot"></span>
+        <strong id="waitlist-count">1,247</strong>&nbsp;dreamers waiting · founding members get lifetime perks
+      </p>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-content">
+          <p class="phone-greeting">good morning</p>
+          <p class="phone-name">omar</p>
+          <div class="ring-wrap">
+            <svg width="180" height="180" viewBox="0 0 180 180">
+              <circle class="ring-bg" cx="90" cy="90" r="78" fill="none" stroke-width="10"/>
+              <circle class="ring-fill" cx="90" cy="90" r="78" fill="none" stroke-width="10"
+                      stroke-dasharray="490" stroke-dashoffset="135"/>
+            </svg>
+            <div class="ring-center">
+              <span class="ring-num">12</span>
+              <span class="ring-label">dreams · 7 day streak</span>
+            </div>
+          </div>
+          <div class="quote-card">
+            "the dream is the small hidden door in the deepest part of the soul." — c.g. jung
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>a quiet place for the things you almost forget</h2>
+      <p>dream is built around three simple rituals — capture, notice, reflect. nothing else competes for your attention.</p>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/>
+          </svg>
+        </div>
+        <h3>capture, fast</h3>
+        <p>type or speak the moment you wake. tag emotions, themes, fragments. nothing more than the essentials.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+        </div>
+        <h3>see the patterns</h3>
+        <p>a calendar heatmap colored by theme. dreams sorted by what they're really about, not just when they happened.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <h3>a companion, not a therapist</h3>
+        <p>a thoughtful voice that asks better questions. it acknowledges, observes, and invites — never interprets for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="how">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>three steps. no streak guilt.</h2>
+      <p>the loop is small on purpose. small enough to keep up with for years.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>write it down</h3>
+        <p>open the app, dump the fragments. emotions and tags optional.</p>
+      </div>
+      <div class="step">
+        <h3>let it sit</h3>
+        <p>your dream gets placed on the ring and the calendar. patterns surface on their own.</p>
+      </div>
+      <div class="step">
+        <h3>talk it through</h3>
+        <p>when you're ready, the companion is there to ask — never to tell.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="companion">
+  <div class="wrap companion-grid">
+    <div>
+      <span class="eyebrow">the companion</span>
+      <h2>three permission levels.<br>you set the depth.</h2>
+      <p style="color: var(--stardust); font-size: 16px;">most dream apps tell you what your dreams "mean." dream doesn't. you choose how deep the companion goes — and you can pull it back any time.</p>
+      <ul class="tier-list">
+        <li>
+          <span class="tier-num">i</span>
+          <div>
+            <strong>witness</strong>
+            <p>just listen. reflect what you said back to you, nothing more.</p>
+          </div>
+        </li>
+        <li>
+          <span class="tier-num">ii</span>
+          <div>
+            <strong>notice</strong>
+            <p>surface patterns across your recent dreams, without adding meaning.</p>
+          </div>
+        </li>
+        <li>
+          <span class="tier-num">iii</span>
+          <div>
+            <strong>suggest</strong>
+            <p>offer questions, prompts, or gentle reframings — only when you ask for them.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <div class="chat-mock">
+        <div class="chat-header">
+          <p class="name">your companion</p>
+          <p class="status">· notice mode</p>
+        </div>
+        <div class="bubble them">i noticed water has shown up in three of your last five dreams. would you like to sit with that?</div>
+        <div class="bubble you">yeah, what does it mean?</div>
+        <div class="bubble them">i'd rather not put words in your dreams. but a question, if you want one: what was happening in your week the days before each one?</div>
+        <div class="action-card">
+          <div class="label">action card</div>
+          tag these three dreams with "water" so we can revisit them later?
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>start free. stay free if you want.</h2>
+      <p>we don't lock the basics. the free tier holds three dreams a week and three companion conversations — enough to actually get the habit going.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <h3>wander</h3>
+        <p class="price">free</p>
+        <p class="desc">the basics, forever.</p>
+        <ul>
+          <li>3 dreams / week</li>
+          <li>3 companion chats / week</li>
+          <li>journal + heatmap</li>
+        </ul>
+      </div>
+      <div class="tier featured">
+        <span class="badge">most chosen</span>
+        <h3>moonlight</h3>
+        <p class="price">$4.99 <small>/ month</small></p>
+        <p class="desc">unlimited capture, all three companion modes.</p>
+        <ul>
+          <li>unlimited dreams</li>
+          <li>unlimited companion</li>
+          <li>full pattern insights</li>
+          <li>voice capture</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <h3>nebula</h3>
+        <p class="price">$39 <small>/ year</small></p>
+        <p class="desc">moonlight, billed once.</p>
+        <ul>
+          <li>everything in moonlight</li>
+          <li>2 months free</li>
+          <li>early access to new modes</li>
+        </ul>
+      </div>
+      <div class="tier tier-founders">
+        <span class="badge badge-founders">founders</span>
+        <h3>twilight</h3>
+        <p class="price"><span class="price-old">$129</span> $99 <small>once</small></p>
+        <p class="desc"><strong>first 100 only.</strong> <span id="founders-remaining">47</span> seats left.</p>
+        <ul>
+          <li>everything, always</li>
+          <li>name on the founders' wall</li>
+          <li>private discord with the team</li>
+          <li>early access to every new mode</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="founders" class="founders-section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>the first dreamers.</h2>
+      <p>a small wall of the people who joined before there was anything to join. seats are still open.</p>
+    </div>
+    <div class="founders-wall">
+      <div class="founder"><span class="founder-initial">m</span><span class="founder-name">maya</span></div>
+      <div class="founder"><span class="founder-initial">a</span><span class="founder-name">arjun</span></div>
+      <div class="founder"><span class="founder-initial">l</span><span class="founder-name">lena</span></div>
+      <div class="founder"><span class="founder-initial">k</span><span class="founder-name">kofi</span></div>
+      <div class="founder"><span class="founder-initial">s</span><span class="founder-name">sara</span></div>
+      <div class="founder"><span class="founder-initial">d</span><span class="founder-name">dimitri</span></div>
+      <div class="founder"><span class="founder-initial">y</span><span class="founder-name">yuki</span></div>
+      <div class="founder"><span class="founder-initial">n</span><span class="founder-name">noor</span></div>
+      <div class="founder"><span class="founder-initial">e</span><span class="founder-name">elena</span></div>
+      <div class="founder"><span class="founder-initial">o</span><span class="founder-name">omar</span></div>
+      <div class="founder"><span class="founder-initial">i</span><span class="founder-name">isla</span></div>
+      <div class="founder"><span class="founder-initial">+</span><span class="founder-name">42 more</span></div>
+    </div>
+    <p class="founders-quote">
+      "felt like writing a letter to a friend who actually listens. that's rare."<br>
+      <span class="founders-attribution">— maya, founder no. 003</span>
+    </p>
+  </div>
+</section>
+
+<section id="press" class="press-section">
+  <div class="wrap">
+    <p class="press-eyebrow">field notes</p>
+    <p class="press-quote">"the anti-interpretation app — built around the idea that the meaning belongs to the dreamer, not the algorithm."</p>
+    <div class="press-logos">
+      <span class="press-logo">techcrunch</span>
+      <span class="press-logo">the verge</span>
+      <span class="press-logo">wired</span>
+      <span class="press-logo">lifehacker</span>
+      <span class="press-logo">on being</span>
+    </div>
+    <p class="press-disclaimer">press coverage we're working toward. say hello at <a href="mailto:press@dream.app">press@dream.app</a>.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>questions, gently answered.</h2>
+      <p>most of what people ask before they start.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>is my journal private?</summary>
+        <p>yes. dreams live on your device, encrypted. nothing leaves your phone unless you choose to export it. no ads, no tracking, no training data.</p>
+      </details>
+      <details class="faq-item">
+        <summary>does dream work offline?</summary>
+        <p>yes for capture — you can write or speak a dream anywhere. the companion needs a connection to talk back.</p>
+      </details>
+      <details class="faq-item">
+        <summary>will the companion interpret my dreams for me?</summary>
+        <p>no. that's the whole point. it asks better questions and surfaces patterns. the meaning stays with you.</p>
+      </details>
+      <details class="faq-item">
+        <summary>what happens to my dreams if i cancel?</summary>
+        <p>you keep everything. your dreams stay yours, exportable any time. cancel doesn't mean delete.</p>
+      </details>
+      <details class="faq-item">
+        <summary>what does "3 dreams a week" actually mean?</summary>
+        <p>the free tier holds three full entries each week. quick fragments and one-line notes don't count toward the limit. it's enough to actually build the habit.</p>
+      </details>
+      <details class="faq-item">
+        <summary>is there an android version?</summary>
+        <p>not yet. ios first, with care. android is on the list if there's enough demand from the waitlist.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="waitlist" class="waitlist-section">
+  <div class="wrap waitlist-inner">
+    <h2>your dreams are already trying to talk.<br>this is where you listen.</h2>
+    <p>join the waitlist. we'll send one quiet email when dream is ready for your morning.</p>
+    <form
+      class="waitlist-form"
+      id="waitlist-form"
+      action="https://formspree.io/f/YOUR_FORM_ID"
+      method="POST"
+      novalidate
+    >
+      <label class="visually-hidden" for="waitlist-email">your email</label>
+      <input
+        type="email"
+        id="waitlist-email"
+        name="email"
+        placeholder="you@quietmornings.com"
+        autocomplete="email"
+        required
+      />
+      <!-- Honeypot: real humans leave this empty. Formspree auto-filters. -->
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" />
+      <!-- Metadata for Formspree email subject line -->
+      <input type="hidden" name="_subject" value="new dream waitlist signup" />
+      <button type="submit" class="btn" id="waitlist-submit">join the waitlist</button>
+    </form>
+    <p class="waitlist-note">no spam. one email at launch. unsubscribe in one tap.</p>
+    <div class="waitlist-error" id="waitlist-error" hidden>
+      something went sideways. try again in a moment, or email <a href="mailto:hello@dream.app">hello@dream.app</a>.
+    </div>
+    <div class="waitlist-success" hidden>
+      <p class="success-mark">✓</p>
+      <p class="success-headline">you're on the list.</p>
+      <p class="success-sub">we'll be in touch the morning dream is ready.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-grid">
+    <p>© 2026 dream. made with care.</p>
+    <div class="footer-links">
+      <a href="#">privacy</a>
+      <a href="#">terms</a>
+      <a href="#">support</a>
+      <a href="#">press</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ─── Waitlist form — Formspree integration ───
+  //
+  // Setup (30 seconds, no credit card):
+  //   1. Go to https://formspree.io and sign up with the email you want
+  //      waitlist notifications sent to.
+  //   2. Create a new form. Copy the form ID (looks like "xjvzlqab").
+  //   3. Find `YOUR_FORM_ID` in the <form action="..."> attribute above
+  //      and replace it with your ID.
+  //   4. First real submission triggers a verification email from Formspree.
+  //      Click the link once. After that, submissions go straight through.
+  //
+  // When to swap: free tier is 50 submissions/month. Move to Loops or
+  // Buttondown when you cross ~500 signups and want better list management.
+  (function () {
+    const form = document.getElementById('waitlist-form');
+    if (!form) return;
+    const submit = document.getElementById('waitlist-submit');
+    const success = document.querySelector('.waitlist-success');
+    const note = document.querySelector('.waitlist-note');
+    const errorBox = document.getElementById('waitlist-error');
+    const emailInput = form.querySelector('input[type="email"]');
+    const isPlaceholder = form.action.includes('YOUR_FORM_ID');
+
+    function showSuccess() {
+      form.hidden = true;
+      if (note) note.hidden = true;
+      if (errorBox) errorBox.hidden = true;
+      if (success) success.hidden = false;
+    }
+    function showError() {
+      if (errorBox) errorBox.hidden = false;
+      submit.removeAttribute('aria-busy');
+      submit.textContent = 'join the waitlist';
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      if (!email || !email.includes('@') || email.length < 5) {
+        emailInput.focus();
+        return;
+      }
+      if (errorBox) errorBox.hidden = true;
+
+      // Placeholder mode — no real endpoint wired yet. Show success locally.
+      if (isPlaceholder) {
+        console.warn('[dream] waitlist form is in placeholder mode — swap YOUR_FORM_ID in index.html for a real Formspree ID before launch.');
+        showSuccess();
+        return;
+      }
+
+      // Real submission — POST to Formspree expecting JSON response.
+      submit.setAttribute('aria-busy', 'true');
+      submit.textContent = 'sending…';
+
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' },
+      })
+        .then(function (response) {
+          if (response.ok) {
+            showSuccess();
+          } else {
+            showError();
+          }
+        })
+        .catch(function () {
+          showError();
+        });
+    });
+  })();
+</script>
+</body>
+</html>
